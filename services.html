@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services | ENE Systems</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_self">
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito', sans-serif;
+}
+
+body {
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ================= TOP CONTACT BAR ================= */
+.topbar {
+  background: #456072;
+  color: #fff;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 700;         /* BOLD TEXT */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.topbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Make links bold too */
+.topbar a {
+  font-weight: 700;         /* BOLD LINKS */
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar-right {
+  display: block;
+}
+
+/* MOBILE ONLY - Compact & Bold */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 4px 10px;      /* Compact size */
+    font-size: 11px;        /* Smaller text */
+    font-weight: 700;       /* Bold */
+  }
+  
+  .topbar a {
+    font-weight: 700;       /* Bold links */
+  }
+  
+  .topbar-right {
+    display: none;          /* Hide tagline */
+  }
+  
+  .topbar .container {
+    justify-content: center;
+  }
+}
+
+/* ================= NAVBAR ================= */
+.main-header {
+  background: #061f45;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  position: relative;
+}
+
+.navbar-brand img {
+  height: 80px;
+  width: auto;
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  align-items: center;
+}
+
+.navbar-nav .nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.navbar-nav .nav-link.active {
+  color: #0d6efd;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #0d6efd;
+}
+
+.btn-quote {
+  background: #28a745;
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.btn-quote:hover {
+  background: #218838;
+}
+
+/* Mobile Toggle */
+.navbar-toggler {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+@media (max-width: 991px) {
+  .navbar-toggler {
+    display: block;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #061f45;
+    padding: 20px;
+    display: none;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  }
+
+  .navbar-collapse.active {
+    display: block;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+
+  .navbar-nav li {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .navbar-nav li:last-child {
+    border-bottom: none;
+    margin-top: 10px;
+  }
+
+  .navbar-brand img {
+    height: 60px;
+  }
+}
+
+/* ================= SERVICES BANNER ================= */
+.about-banner {
+  position: relative;
+  height: 500px;
+  background: url("images/about-banner.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  background-color: #061f45;
+}
+
+.about-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 31, 69, 0.7);
+}
+
+.about-banner-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  max-width: 700px;
+}
+
+.about-banner-content h5 {
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.about-banner-content h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.about-banner-content p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .about-banner {
+    height: 400px;
+  }
+  .about-banner-content h1 {
+    font-size: 32px;
+  }
+  .about-banner-content p {
+    font-size: 16px;
+  }
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  padding: 80px 0;
+}
+
+.bg-light {
+  background: #f8f9fa;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-5 {
+  margin-bottom: 3rem;
+}
+
+.text-muted {
+  color: #6c757d;
+}
+
+h2 {
+  font-size: 36px;
+  color: #061f45;
+}
+
+/* ================= SERVICES GRID ================= */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.col-md-4 {
+  flex: 1;
+  min-width: 300px;
+}
+
+@media (max-width: 768px) {
+  .col-md-4 {
+    min-width: 100%;
+  }
+  .section {
+    padding: 60px 0;
+  }
+  h2 {
+    font-size: 28px;
+  }
+}
+
+.service-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 15px;
+  transition: all 0.3s;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.service-card:hover {
+  background: #0d6efd;
+  color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(13, 110, 253, 0.2);
+}
+
+.service-card i {
+  font-size: 40px;
+  margin-bottom: 20px;
+  color: #0d6efd;
+}
+
+.service-card:hover i {
+  color: #fff;
+}
+
+.service-card h5 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.service-card p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.service-card:hover p {
+  color: rgba(255,255,255,0.9);
+}
+
+/* ================= HOW WE WORK ================= */
+.col-md-3 {
+  flex: 1;
+  min-width: 200px;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.stat-box h2 {
+  font-size: 48px;
+  color: #0d6efd;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.stat-box p {
+  font-size: 18px;
+  color: #555;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .col-md-3 {
+    min-width: 100%;
+  }
+  .stat-box {
+    padding: 20px;
+  }
+}
+
+/* ================= CTA ================= */
+.cta {
+  background: #061429;
+  color: #fff;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.cta h2 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  margin-bottom: 25px;
+  opacity: 0.9;
+  font-size: 18px;
+}
+
+.btn-light {
+  background: #fff;
+  color: #061f45;
+  padding: 14px 35px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.btn-light:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background: #061429;
+  color: #cfd6e1;
+  padding: 60px 0 20px;
+}
+
+.row.g-4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.col-md-4 {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-logo {
+  height: 160px;
+  margin-bottom: 20px;
+}
+
+.footer-text {
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-title {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #cfd6e1;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #0d6efd;
+}
+
+.footer-contact p {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-contact i {
+  color: #0d6efd;
+  width: 20px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .col-md-4 {
+    min-width: 100%;
+    text-align: center;
+  }
+  .footer-contact p {
+    justify-content: center;
+  }
+  .footer-logo {
+    height: 120px;
+  }
+}
+</style>
+<base target="_blank">
+</head>
+
+<body>
+
+<!-- TOP CONTACT BAR -->
+<div class="topbar">
+  <div class="container">
+    <div>📞 <a href="tel:+919876543210">+91 98765 43210</a> | ✉ <a href="mailto:info@enesystems.in">wecare@enesystems.co.in</a></div>
+    <div class="topbar-right">Powering India with Clean Energy Solutions</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="main-header">
+  <div class="container">
+    <nav class="navbar">
+      <a class="navbar-brand" href="index.html" target="_self">
+        <img src="images/logo.png" alt="ENE Systems">
+      </a>
+
+      <button class="navbar-toggler" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="navbar-collapse" id="mainNav">
+        <ul class="navbar-nav">
+          <li><a class="nav-link" href="index.html" target="_self">Home</a></li>
+          <li><a class="nav-link" href="about.html" target="_self">About</a></li>
+          <li><a class="nav-link active" href="services.html" target="_self">Services</a></li>
+          <li><a class="nav-link" href="contact.html" target="_self">Contact</a></li>
+          <li><a class="nav-link" href="blog.html" target="_self">Blog</a></li>
+          <li><a class="btn btn-quote" href="contact.html" target="_self">Get Quote</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- SERVICES BANNER -->
+<section class="about-banner">
+  <div class="about-overlay"></div>
+  <div class="container">
+    <div class="about-banner-content">
+      <h5>OUR SERVICES</h5>
+      <h1>Complete Solar EPC Solutions</h1>
+      <p>From residential rooftops to large-scale industrial projects, we deliver end-to-end solar energy solutions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES GRID -->
+<section class="section bg-light">
+  <div class="container">
+    <h2 class="text-center mb-2">Our Services</h2>
+    <p class="text-center text-muted mb-5">End-to-end solutions across the solar value chain</p>
+
+    <div class="row">
+      <!-- Row 1 -->
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-solar-panel"></i>
+          <h5>Solar EPC Solutions</h5>
+          <p>Complete design, engineering, procurement and installation.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-home"></i>
+          <h5>Rooftop Solar Systems</h5>
+          <p>Customized rooftop solar systems for homes and businesses.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-industry"></i>
+          <h5>Industrial Solar Projects</h5>
+          <p>MW-scale solar installations for industrial applications.</p>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-chart-line"></i>
+          <h5>Smart Energy Systems</h5>
+          <p>Real-time monitoring, analytics and performance dashboards.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-tools"></i>
+          <h5>O&M Services</h5>
+          <p>Operations, maintenance and long-term performance support.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-lightbulb"></i>
+          <h5>Energy Consulting</h5>
+          <p>Energy audits, ROI analysis and subsidy guidance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="section">
+  <div class="container text-center">
+    <h2 class="mb-2">How We Work</h2>
+    <p class="text-muted mb-5">A smooth process from consultation to commissioning</p>
+
+    <div class="row">
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h2>01</h2>
+          <p>Consultation</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h2>02</h2>
+          <p>Design</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h2>03</h2>
+          <p>Installation</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-box">
+          <h2>04</h2>
+          <p>Commissioning</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container text-center">
+    <h2>Ready to Start Your Solar Journey?</h2>
+    <p>Get a free consultation and customized proposal.</p>
+    <a href="contact.html" target="_self" class="btn btn-light">Get Free Consultation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <img src="images/logo.png" alt="ENE Systems" class="footer-logo">
+        <p class="footer-text">ENE Systems is a Solar EPC & Smart Electronics solutions provider, delivering reliable and sustainable energy solutions across India.</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html" target="_self">Home</a></li>
+          <li><a href="about.html" target="_self">About</a></li>
+          <li><a href="services.html" target="_self">Services</a></li>
+          <li><a href="contact.html" target="_self">Contact</a></li>
+          <li><a href="blog.html" target="_self">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 footer-contact">
+        <h5 class="footer-title">Contact</h5>
+        <p><i class="fas fa-map-marker-alt"></i>3-5-5 behind swami theatre pattabipuram,Guntur-522006, Andhra Pradesh</p>
+        <p><i class="fas fa-envelope"></i> wecare@enesystems.co.in</p>
+        <p><i class="fas fa-phone"></i> <a href="https://wa.me/917739937979" target="_blank" style="color:inherit;text-decoration:none;">+91 77399 37979</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 ENE Systems. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mainNav').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>

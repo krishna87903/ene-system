@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ENE Systems | Solar EPC & Smart Electronics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_self">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito', sans-serif;
+}
+
+body {
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ================= TOP BAR ================= */
+.topbar {
+  background: #456072;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;         /* BOLD TEXT */
+  padding: 8px 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.topbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Make links bold too */
+.topbar a {
+  font-weight: 700;         /* BOLD LINKS */
+  color: inherit;
+  text-decoration: none;
+}
+
+/* MOBILE ONLY - Compact & Bold */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 4px 10px;      /* Compact size */
+    font-size: 11px;        /* Smaller text */
+    font-weight: 700;       /* Bold */
+  }
+  
+  .topbar a {
+    font-weight: 700;       /* Bold links */
+  }
+  
+  .topbar-right {
+    display: none;          /* Hide tagline */
+  }
+  
+  .topbar .container {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ================= HEADER / NAVBAR ================= */
+.main-header {
+  background: #061f45;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.custom-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  position: relative;
+}
+
+.navbar-brand img {
+  height: 80px;
+  width: auto;
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  align-items: center;
+}
+
+.navbar-nav .nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.navbar-nav .nav-link.active {
+  color: #0d6efd;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #0d6efd;
+}
+
+.btn-quote {
+  background: #28a745;
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.btn-quote:hover {
+  background: #218838;
+}
+
+/* Mobile Toggle */
+.navbar-toggler {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+@media (max-width: 991px) {
+  .navbar-toggler {
+    display: block;
+  }
+
+  .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #061f45;
+    padding: 20px;
+    display: none;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  }
+
+  .navbar-collapse.active {
+    display: block;
+  }
+
+  .navbar-nav {
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+
+  .navbar-nav li {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .navbar-nav li:last-child {
+    border-bottom: none;
+    margin-top: 10px;
+  }
+
+  .navbar-brand img {
+    height: 60px;
+  }
+}
+
+/* ================= HERO VIDEO ================= */
+.hero-video {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 20, 41, 0.7);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .hero-video {
+    min-height: 400px;
+  }
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+}
+
+.col-lg-6 {
+  flex: 1;
+  min-width: 300px;
+}
+
+h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #061f45;
+}
+
+.check-list {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.check-list li {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.check-list li::before {
+  content: "✔";
+  color: #0d6efd;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ================= SERVICES ================= */
+.bg-light {
+  background: #f8f9fa;
+}
+
+.mb-5 {
+  margin-bottom: 3rem;
+}
+
+.g-4 {
+  gap: 1.5rem;
+}
+
+.col-md-4 {
+  flex: 1;
+  min-width: 250px;
+}
+
+.service-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 15px;
+  transition: 0.3s;
+  text-align: center;
+  height: 100%;
+}
+
+.service-card:hover {
+  background: #0d6efd;
+  color: #fff;
+  transform: translateY(-5px);
+}
+
+.service-card i {
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #0d6efd;
+}
+
+.service-card:hover i {
+  color: #fff;
+}
+
+.service-card h5 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .col-md-4 {
+    min-width: 100%;
+  }
+}
+
+/* ================= MAP ================= */
+.map {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.map iframe {
+  width: 100%;
+  height: 420px;
+  border: 0;
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .map iframe {
+    height: 300px;
+  }
+}
+
+/* ================= CTA ================= */
+.cta {
+  background: #061429;
+  color: #fff;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.cta h2 {
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+.btn-light {
+  background: #fff;
+  color: #061f45;
+  padding: 14px 35px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.3s;
+}
+
+.btn-light:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  background: #020b1c;
+  color: #ccc;
+  padding: 60px 0 20px;
+}
+
+.footer h5 {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #0d6efd;
+}
+
+.footer .row {
+  margin-bottom: 40px;
+}
+
+.footer .col-md-4 {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-logo {
+  height: 160px;
+  margin-bottom: 15px;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .footer .col-md-4 {
+    min-width: 100%;
+    text-align: center;
+  }
+  .footer-logo {
+    height: 120px;
+  }
+}
+</style>
+<base target="_blank">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div>📞 <a href="tel:+919876543210">+91 98765 43210</a> | ✉ <a href="mailto:info@enesystems.in">wecare@enesystems.co.in</a></div>
+    <div class="topbar-right">Powering India with Clean Energy Solutions</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="main-header">
+  <div class="container">
+    <nav class="navbar custom-navbar">
+      <a class="navbar-brand" href="index.html" target="_self">
+        <img src="images/logo.png" alt="ENE Systems">
+      </a>
+
+      <button class="navbar-toggler" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="navbar-collapse" id="mainNav">
+        <ul class="navbar-nav">
+          <li><a class="nav-link active" href="index.html" target="_self">Home</a></li>
+          <li><a class="nav-link" href="about.html" target="_self">About</a></li>
+          <li><a class="nav-link" href="services.html" target="_self">Services</a></li>
+          <li><a class="nav-link" href="contact.html" target="_self">Contact</a></li>
+          <li><a class="nav-link" href="blog.html" target="_self">Blog</a></li>
+          <li><a href="contact.html" target="_self" class="btn btn-quote">Get Quote</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-video">
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="images/hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <h1>Powering a Smarter,<br>Sustainable Future</h1>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <h2>Trusted Solar EPC Partner</h2>
+        <ul class="check-list">
+          <li>Engineering Excellence</li>
+          <li>Professional Project Team</li>
+          <li>24/7 System Support</li>
+        </ul>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="images/solar-epc-service.png" class="img-fluid" alt="Solar EPC">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">End-to-End Solar Solutions</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-solar-panel"></i>
+          <h5>Rooftop Solar EPC</h5>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-industry"></i>
+          <h5>Industrial Solar</h5>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="service-card">
+          <i class="fas fa-tools"></i>
+          <h5>O&M Services</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map">
+  <iframe src="https://www.google.com/maps?q=3-5-5+Behind+Swami+Theatre%2C+Pattabipuram%2C+Guntur%2C+Andhra+Pradesh+522006&output=embed" loading="lazy"></iframe>
+</div>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Get Instant Solar Estimate</h2>
+    <a href="contact.html" target="_self" class="btn btn-light">Get Quotation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <img src="images/logo.png" class="footer-logo" alt="ENE Systems">
+        <p class="mt-3">ENE Systems – Solar EPC & Smart Electronics.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html" target="_self">Home</a></li>
+          <li><a href="about.html" target="_self">About</a></li>
+          <li><a href="services.html" target="_self">Services</a></li>
+          <li><a href="contact.html" target="_self">Contact</a></li>
+          <li><a href="blog.html" target="_self">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 footer-contact">
+        <h5 class="footer-title">Contact</h5>
+        <p><i class="fas fa-map-marker-alt"></i> 3-5-5 behind swami theatre pattabipuram,Guntur-522006, Andhra Pradesh</p>
+        <p><i class="fas fa-envelope"></i> wecare@enesystems.co.in</p>
+        <p>
+  <i class="fas fa-phone"></i>
+  <a href="https://wa.me/917739937979" target="_blank" style="color:inherit;text-decoration:none;">
+    +91 77399 37979
+  </a>
+</p>
+      </div>
+    </div>
+    <hr>
+    <p class="text-center">© 2025 ENE Systems</p>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mainNav').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>

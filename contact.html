@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us | ENE Systems</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_self">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME (ICONS) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito', sans-serif;
+}
+
+body {
+  background: #f6f8fb;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ================= TOP BAR ================= */
+.topbar {
+  background: #456072;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;         /* BOLD TEXT */
+}
+
+.topbar .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Make links bold too */
+.topbar a {
+  font-weight: 700;         /* BOLD LINKS */
+  color: inherit;
+  text-decoration: none;
+}
+
+/* MOBILE ONLY - Compact & Bold */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 4px 10px;      /* Compact size */
+    font-size: 11px;        /* Smaller text */
+    font-weight: 700;       /* Bold */
+  }
+  
+  .topbar a {
+    font-weight: 700;       /* Bold links */
+  }
+  
+  .topbar .container {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ================= NAVBAR ================= */
+.main-header {
+  background: #061f45;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.logo {
+  height: 80px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.nav-links a.active {
+  color: #0d6efd;
+}
+
+.nav-links a:hover {
+  color: #0d6efd;
+}
+
+.nav-links .btn {
+  background: #28a745;
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.nav-links .btn:hover {
+  background: #218838;
+  color: #fff !important;
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+@media (max-width: 991px) {
+  .mobile-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #061f45;
+    flex-direction: column;
+    padding: 20px;
+    gap: 0;
+    display: none;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 0;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-links a:last-child {
+    border-bottom: none;
+    margin-top: 10px;
+  }
+
+  .logo {
+    height: 60px;
+  }
+}
+
+/* ================= CONTACT BANNER ================= */
+.contact-banner {
+  position: relative;
+  height: 600px;
+  background: url("images/contact-banner.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+.contact-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 20, 41, 0.75);
+}
+
+.contact-banner-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 0 20px;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+}
+
+.contact-banner h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.contact-banner p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .contact-banner {
+    height: 400px;
+  }
+  .contact-banner h1 {
+    font-size: 32px;
+  }
+}
+
+/* ================= SECTION ================= */
+.section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.container-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+}
+
+/* ================= INFO CARDS ================= */
+.info-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.info-card strong {
+  color: #061f45;
+  font-size: 18px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.info-card br + * {
+  color: #555;
+  font-size: 16px;
+}
+
+/* ================= FORM ================= */
+.form-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-box input,
+.form-box textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.form-box input:focus,
+.form-box textarea:focus {
+  outline: none;
+  border-color: #0d6efd;
+}
+
+.form-box textarea {
+  height: 120px;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 16px;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.form-box button:hover {
+  background: #218838;
+}
+
+@media (max-width: 768px) {
+  .container-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 60px 20px;
+  }
+}
+
+/* ================= MAP ================= */
+.map {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0 20px;
+}
+
+.map iframe {
+  width: 100%;
+  height: 420px;
+  border: 0;
+  display: block;
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .map iframe {
+    height: 300px;
+  }
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background: #061429;
+  color: #cfd6e1;
+  padding: 60px 20px 20px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  height: 160px;
+  margin-bottom: 20px;
+}
+
+.footer-text {
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-title {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #cfd6e1;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #0d6efd;
+}
+
+.footer-contact p {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-contact i {
+  color: #0d6efd;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px;
+  color: #aaa;
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+  .footer-contact p {
+    justify-content: center;
+  }
+}
+</style>
+<base target="_blank">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div>
+      📞 <a href="tel:+919876543210">+91 98765 43210</a> | ✉ <a href="mailto:info@enesystems.in">wecare@enesystems.co.in</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="main-header">
+  <nav class="navbar">
+    <a href="index.html" target="_self">
+      <img src="images/logo.png" alt="ENE Systems" class="logo">
+    </a>
+
+    <button class="mobile-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="mainNav">
+      <a href="index.html" target="_self">Home</a>
+      <a href="about.html" target="_self">About</a>
+      <a href="services.html" target="_self">Services</a>
+      <a href="contact.html" target="_self" class="active">Contact</a>
+      <a href="blog.html" target="_self">Blog</a>
+      <a href="contact.html" target="_self" class="btn">Get Quote</a>
+    </div>
+  </nav>
+</header>
+
+<!-- CONTACT BANNER -->
+<section class="contact-banner">
+  <div class="contact-overlay"></div>
+  <div class="contact-banner-content">
+    <h1>Get in Touch</h1>
+    <p>Have questions about solar energy? Our team is ready to help you.</p>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section">
+  <div class="container-grid">
+    <div>
+      <div class="info-card">
+        <strong>Phone</strong><br>
+        +91 98765 43210
+      </div>
+      <div class="info-card">
+        <strong>Email</strong><br>
+        wecare@enesystems.in
+      </div>
+      <div class="info-card">
+        <strong>Address</strong><br>
+       3-5-5 behind swami theatre pattabipuram,Guntur-522006, Andhra Pradesh
+      </div>
+    </div>
+
+    <div class="form-box">
+      <form>
+        <div class="form-row">
+          <input type="text" placeholder="First Name" required>
+          <input type="text" placeholder="Last Name" required>
+          <input type="Phone Number" placeholder="Phone Number" required>
+          <input type="email" placeholder="Email" required>
+        </div>
+        <textarea placeholder="Message" required></textarea>
+        <div style="text-align: center; margin: 20px 0;">
+  <button onclick="window.open('https://wa.me/919876543210?text=Hi%20I%20am%20interested%20in%20Solar%20EPC%20Services', '_blank')" 
+          style="background: #25D366; color: #fff; padding: 14px 28px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+    <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Send Message
+  </button>
+</div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map">
+  <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15077.680066647125!2d72.8304374!3d19.1363774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b63b76f3de9b%3A0x1e3b3b3b3b3b3b3b!2sAndheri%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div>
+        <img src="images/logo.png" alt="ENE Systems" class="footer-logo">
+        <p class="footer-text">ENE Systems – Solar EPC & Smart Electronics Solutions Provider.</p>
+      </div>
+      <div>
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html" target="_self">Home</a></li>
+          <li><a href="about.html" target="_self">About</a></li>
+          <li><a href="services.html" target="_self">Services</a></li>
+          <li><a href="contact.html" target="_self">Contact</a></li>
+          <li><a href="blog.html" target="_self">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h5 class="footer-title">Contact</h5>
+        <p><i class="fas fa-map-marker-alt"></i> 3-5-5 behind swami theatre pattabipuram,Guntur-522006, Andhra Pradesh</p>
+        <p><i class="fas fa-envelope"></i> wecare@enesystems.co.in</p>
+        <p><i class="fas fa-phone"></i> <a href="https://wa.me/917739937979" target="_blank" style="color:inherit;text-decoration:none;">+91 77399 37979</a></p>
+
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 ENE Systems. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mainNav').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
